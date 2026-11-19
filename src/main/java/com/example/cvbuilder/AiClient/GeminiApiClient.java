@@ -2,7 +2,7 @@ package com.example.cvbuilder.AiClient;
 
 import com.example.cvbuilder.dto.request.GeminiRequest;
 import com.example.cvbuilder.dto.response.GeminiResponse;
-import lombok.Value;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -12,9 +12,9 @@ public class GeminiApiClient {
     private final RestClient restClient;
     private final String apiKey;
 
-    public GeminiApiClient(RestClient.Builder builder) {
+    public GeminiApiClient(RestClient.Builder builder, @Value("${gemini.api.key}") String apiKey) {
         this.restClient = builder.baseUrl("https://generativelanguage.googleapis.com").build();
-        this.apiKey = "your_api_key_is_here";
+        this.apiKey = apiKey;
     }
 
     public String improveSummary(String prompt) {
