@@ -29,7 +29,7 @@ public class ResumeController {
     }
 
     @PostMapping
-    public ResponseEntity<ResumeResponse> addResume(@RequestBody ResumeRequest resumeRequest) {
+    public ResponseEntity<ResumeResponse> addResume(@RequestBody @Valid ResumeRequest resumeRequest) {
         ResumeResponse resumeResponse = resumeService.addNewResume(resumeRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(resumeResponse);
     }
