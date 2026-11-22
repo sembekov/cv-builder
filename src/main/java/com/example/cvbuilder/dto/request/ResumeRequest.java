@@ -1,6 +1,7 @@
 package com.example.cvbuilder.dto.request;
 
 import com.example.cvbuilder.entites.enums.ResumeTemplate;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -17,12 +18,12 @@ public record ResumeRequest(
 
         String summary,
         String phoneNumber,
-        List<EducationRequest> education,
+        List<@Valid EducationRequest> education,
 
         @NotEmpty(message = "At least one skills is required")
         List<String> skills,
 
-        List<WorkExperienceRequest> workExperience,
+        List<@Valid WorkExperienceRequest> workExperience,
         String location,
         ResumeTemplate resumeTemplate
 ) {
