@@ -14,9 +14,7 @@ import java.util.List;
 @Entity
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-@Builder
 @EntityListeners(AuditingEntityListener.class)
 public class Resume {
     @Id
@@ -30,6 +28,16 @@ public class Resume {
 
     @OneToMany(mappedBy = "resume", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Education> education = new ArrayList<>();
+
+    public void addEducation(Education item) {
+        education.add(item);
+        item.setResume(this);
+    }
+
+    public void replaceEducation(List<Education> items) {
+        education.clear();
+        items.forEach(this::addEducation);
+    }
 
     @ElementCollection
     @CollectionTable(

@@ -11,16 +11,17 @@ import com.example.cvbuilder.mapper.EducationMapper;
 import com.example.cvbuilder.mapper.ResumeMapper;
 import com.example.cvbuilder.mapper.WorkExperienceMapper;
 import com.example.cvbuilder.repositories.ResumeRepository;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ResumeService {
     private final ResumeRepository resumeRepository;
 

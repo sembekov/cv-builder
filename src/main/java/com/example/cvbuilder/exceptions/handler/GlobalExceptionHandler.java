@@ -18,7 +18,6 @@ public class GlobalExceptionHandler {
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
         problemDetail.setTitle("Resume Not Found");
         problemDetail.setDetail(ex.getMessage());
-        problemDetail.setStatus(HttpStatus.NOT_FOUND);
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
     }
